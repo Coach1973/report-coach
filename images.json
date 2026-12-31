@@ -69,5 +69,5 @@
       "title": "報告要圖文，不要丟文字檔"
     }
   ],
-  "panels": "每集6格分格圖 images/panels/epN-1.webp 至 epN-6.webp，共66張，由整集圖切格"
+  "panels": "每集6格：本地分格圖 images/panels/epN-1.webp 至 epN-6.webp 共66張；網頁以相同切格座標裁切整集圖顯示"
 }

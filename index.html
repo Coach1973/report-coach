@@ -26,6 +26,8 @@ header{position:sticky;top:0;z-index:50;background:rgba(18,42,86,.97);color:#fff
 .pager button{font:inherit;font-size:28px;background:none;border:0;color:#fff;cursor:pointer;padding:0 8px}
 .pager button:disabled{opacity:.35}
 body.page-mode .pager{display:flex}
+body.page-mode main{padding-bottom:180px}
+body.page-mode footer{padding-bottom:190px}
 .nextEp{display:block;margin-top:14px;text-align:center;text-decoration:none;font-weight:900;font-size:20px;padding:14px;border-radius:999px;background:#c0392b;color:#fff}
 .modebtn,.chip,.actbtn,.navbtn{font:inherit;font-size:20px;font-weight:700;border-radius:999px;cursor:pointer}
 .modebtn{border:2px solid #d9c9a3;background:transparent;color:#fff;padding:8px 20px}
@@ -172,6 +174,19 @@ window.addEventListener('scroll',function(){
  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
  document.getElementById('progress').style.width=(p*100)+'%';
 },{passive:true});
+/* 捲動模式：集數指示跟著目前捲到的集數更新 */
+var epObserver=new IntersectionObserver(function(entries){
+ if(document.body.classList.contains('page-mode'))return;
+ entries.forEach(function(en){
+  if(!en.isIntersecting)return;
+  var n=en.target.dataset.ep;
+  var i=EPS.findIndex(function(e){return e.n==n});if(i<0)return;
+  idx=i;
+  document.getElementById('epIndicator').textContent='第 '+EPS[idx].n+' 集';
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.ep==n)});
+ });
+},{rootMargin:'-35% 0px -55% 0px',threshold:0});
+document.querySelectorAll('article').forEach(function(a){epObserver.observe(a)});
 document.getElementById('epSelect').addEventListener('change',function(){
  if(!this.value)return;var i=EPS.findIndex(function(e){return e.n==this.value});idx=i;
  if(document.body.classList.contains('page-mode'))showPage(i,true);

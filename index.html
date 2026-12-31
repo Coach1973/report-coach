@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>《報告教練》漫畫｜大樹教練</title>
+<meta name="description" content="大樹教練把 AI 養成特助的真實踩坑紀錄。《報告教練》漫畫固定網址，捲動閱讀或翻頁閱讀，新集數都在同一頁更新。">
+<meta property="og:title" content="《報告教練》漫畫｜大樹教練">
+<meta property="og:description" content="把 AI 養成特助的真實踩坑紀錄，新集數都在同一頁更新。">
+<meta property="og:image" content="images/ep1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans TC",sans-serif;font-size:22px;line-height:1.65;color:#1c2b45;background:#faf7f0;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+.nw{white-space:nowrap}
+a{color:#173a6e}
+header{position:sticky;top:0;z-index:50;background:rgba(18,42,86,.97);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:28px;margin-right:auto}
+.modebtn,.chip,.actbtn,.navbtn{font:inherit;font-size:20px;font-weight:700;border-radius:999px;cursor:pointer}
+.modebtn{border:2px solid #d9c9a3;background:transparent;color:#fff;padding:8px 20px}
+.modebtn[aria-pressed="true"]{background:#c0392b;border-color:#c0392b}
+#progress{position:fixed;top:0;left:0;height:6px;background:#c0392b;width:0;z-index:60}
+.hero{max-width:900px;margin:0 auto;padding:56px 20px 8px;text-align:center}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:56px;line-height:1.25;margin:0 0 16px;color:#122a56}
+.hero p{margin:8px 0}
+.badge{display:inline-block;background:#122a56;color:#f0e4c8;border-radius:999px;padding:6px 22px;font-weight:700;font-size:20px}
+.chips{max-width:900px;margin:20px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{border:2px solid #122a56;background:#fff;color:#122a56;padding:8px 18px;text-decoration:none}
+.chip:hover,.chip.on{background:#122a56;color:#fff}
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
+article{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(18,42,86,.12);margin:36px 0;padding:26px 22px 30px;scroll-margin-top:96px}
+article h2{font-family:"Noto Serif TC",serif;font-size:34px;margin:0 0 6px;color:#122a56}
+.tagline{margin:0 0 18px;color:#5a4632;font-weight:700}
+article img{width:100%;height:auto;display:block;border-radius:12px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.actbtn{flex:1;min-width:200px;text-align:center;text-decoration:none;padding:14px 18px;border:2px solid #122a56;background:#122a56;color:#fff}
+.actbtn.share{background:#fff;color:#122a56}
+.pagenav{display:none;max-width:760px;margin:0 auto;padding:0 16px 10px;gap:12px;align-items:center}
+.navbtn{flex:1;padding:14px;border:2px solid #122a56;background:#fff;color:#122a56}
+.navbtn:disabled{opacity:.35;cursor:default}
+#pageInfo{font-weight:900;min-width:110px;text-align:center}
+body.page-mode article{display:none}
+body.page-mode article.active{display:block}
+body.page-mode .pagenav{display:flex}
+body.page-mode .chips{display:none}
+footer{background:#122a56;color:#fff;text-align:center;padding:36px 20px 44px;font-size:20px;line-height:2}
+footer a{color:#f0e4c8}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#122a56;color:#fff;padding:14px 28px;border-radius:999px;font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center}
+#toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:560px){body{word-break:normal;overflow-wrap:anywhere}.hero h1{font-size:40px}.brand{font-size:24px}article h2{font-size:28px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+<a class="brand" id="brandTop" href="#">《報告教練》</a>
+<button class="modebtn" id="btnScroll" aria-pressed="true">捲動閱讀</button>
+<button class="modebtn" id="btnPage" aria-pressed="false">翻頁閱讀</button>
+</header>
+<section class="hero">
+<span class="badge">固定網址・持續更新</span>
+<h1>把 <span class="nw">AI</span> 養成特助，<br>我踩過的坑</h1>
+<p>我是<span class="nw">大樹教練</span>。每一集都是一次真實的糾正，也是一句可以直接跟 <span class="nw">AI</span> 說的話。</p>
+<p>新集數都在這一頁更新，收藏這個網址就好，不用每一集重新找。</p>
+</section>
+<nav class="chips" id="chips" aria-label="集數選單"><a class="chip" href="#ep1" data-ep="1">第1集</a><a class="chip" href="#ep2" data-ep="2">第2集</a><a class="chip" href="#ep3" data-ep="3">第3集</a><a class="chip" href="#ep4" data-ep="4">第4集</a><a class="chip" href="#ep5" data-ep="5">第5集</a><a class="chip" href="#ep6" data-ep="6">第6集</a><a class="chip" href="#ep7" data-ep="7">第7集</a><a class="chip" href="#ep9" data-ep="9">第9集</a><a class="chip" href="#ep10" data-ep="10">第10集</a><a class="chip" href="#ep11" data-ep="11">第11集</a><a class="chip" href="#ep12" data-ep="12">第12集</a></nav>
+<div class="pagenav">
+<button class="navbtn" id="prevBtn">上一集</button>
+<span id="pageInfo"></span>
+<button class="navbtn" id="nextBtn">下一集</button>
+</div>
+<main id="main">
+<article id="ep1" data-ep="1"><h2>第 1 集</h2><p class="tagline">讀信就是執行，不用等老闆再確認一次</p><img src="images/ep1.webp" alt="報告教練第1集漫畫：讀信就是執行，不用等老闆再確認一次" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep1.webp" download="報告教練-第1集.webp">下載這一集</a><button class="actbtn share" data-share="1">轉發這一集</button></div></article>
+<article id="ep2" data-ep="2"><h2>第 2 集</h2><p class="tagline">搜不到不等於沒有，先換關鍵字再下結論</p><img src="images/ep2.webp" alt="報告教練第2集漫畫：搜不到不等於沒有，先換關鍵字再下結論" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep2.webp" download="報告教練-第2集.webp">下載這一集</a><button class="actbtn share" data-share="2">轉發這一集</button></div></article>
+<article id="ep3" data-ep="3"><h2>第 3 集</h2><p class="tagline">交付之前先自己檢查，不要讓老闆當檢查員</p><img src="images/ep3.webp" alt="報告教練第3集漫畫：交付之前先自己檢查，不要讓老闆當檢查員" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep3.webp" download="報告教練-第3集.webp">下載這一集</a><button class="actbtn share" data-share="3">轉發這一集</button></div></article>
+<article id="ep4" data-ep="4"><h2>第 4 集</h2><p class="tagline">授權了就自己去看，不要叫老闆截圖給你</p><img src="images/ep4.webp" alt="報告教練第4集漫畫：授權了就自己去看，不要叫老闆截圖給你" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep4.webp" download="報告教練-第4集.webp">下載這一集</a><button class="actbtn share" data-share="4">轉發這一集</button></div></article>
+<article id="ep5" data-ep="5"><h2>第 5 集</h2><p class="tagline">報告先講結論，老闆沒時間看十頁</p><img src="images/ep5.webp" alt="報告教練第5集漫畫：報告先講結論，老闆沒時間看十頁" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep5.webp" download="報告教練-第5集.webp">下載這一集</a><button class="actbtn share" data-share="5">轉發這一集</button></div></article>
+<article id="ep6" data-ep="6"><h2>第 6 集</h2><p class="tagline">問太多，先做一版</p><img src="images/ep6.webp" alt="報告教練第6集漫畫：問太多，先做一版" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep6.webp" download="報告教練-第6集.webp">下載這一集</a><button class="actbtn share" data-share="6">轉發這一集</button></div></article>
+<article id="ep7" data-ep="7"><h2>第 7 集</h2><p class="tagline">太專業，說人話</p><img src="images/ep7.webp" alt="報告教練第7集漫畫：太專業，說人話" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep7.webp" download="報告教練-第7集.webp">下載這一集</a><button class="actbtn share" data-share="7">轉發這一集</button></div></article>
+<article id="ep9" data-ep="9"><h2>第 9 集</h2><p class="tagline">沒試過，不要輕易說找不到</p><img src="images/ep9.webp" alt="報告教練第9集漫畫：沒試過，不要輕易說找不到" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep9.webp" download="報告教練-第9集.webp">下載這一集</a><button class="actbtn share" data-share="9">轉發這一集</button></div></article>
+<article id="ep10" data-ep="10"><h2>第 10 集</h2><p class="tagline">不要讓我當查核員</p><img src="images/ep10.webp" alt="報告教練第10集漫畫：不要讓我當查核員" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep10.webp" download="報告教練-第10集.webp">下載這一集</a><button class="actbtn share" data-share="10">轉發這一集</button></div></article>
+<article id="ep11" data-ep="11"><h2>第 11 集</h2><p class="tagline">同名同姓，先核對社群帳號</p><img src="images/ep11.webp" alt="報告教練第11集漫畫：同名同姓，先核對社群帳號" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep11.webp" download="報告教練-第11集.webp">下載這一集</a><button class="actbtn share" data-share="11">轉發這一集</button></div></article>
+<article id="ep12" data-ep="12"><h2>第 12 集</h2><p class="tagline">報告要圖文，不要丟文字檔</p><img src="images/ep12.webp" alt="報告教練第12集漫畫：報告要圖文，不要丟文字檔" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep12.webp" download="報告教練-第12集.webp">下載這一集</a><button class="actbtn share" data-share="12">轉發這一集</button></div></article>
+</main>
+<div class="pagenav">
+<button class="navbtn" id="prevBtn2">上一集</button>
+<span id="pageInfo2"></span>
+<button class="navbtn" id="nextBtn2">下一集</button>
+</div>
+<footer>
+<div>本網頁由 MUSE AI 製作</div>
+<div>出品人 <a href="https://www.bymyway.com/">大樹教練</a></div>
+<div>友善連結 <a href="https://event.bymyway.com/curated/rongtree/">榮樹下</a></div>
+<div><a href="https://event.bymyway.com/curated/skyteam/">顧問師天團・人才軍火庫</a></div>
+</footer>
+<div id="toast" role="status"></div>
+<script>
+var EPS=[
+{n:1,t:"讀信就是執行，不用等老闆再確認一次"},
+{n:2,t:"搜不到不等於沒有，先換關鍵字再下結論"},
+{n:3,t:"交付之前先自己檢查，不要讓老闆當檢查員"},
+{n:4,t:"授權了就自己去看，不要叫老闆截圖給你"},
+{n:5,t:"報告先講結論，老闆沒時間看十頁"},
+{n:6,t:"問太多，先做一版"},
+{n:7,t:"太專業，說人話"},
+{n:9,t:"沒試過，不要輕易說找不到"},
+{n:10,t:"不要讓我當查核員"},
+{n:11,t:"同名同姓，先核對社群帳號"},
+{n:12,t:"報告要圖文，不要丟文字檔"}
+];
+var idx=0;
+function epUrl(n){return location.origin+location.pathname+'#ep'+n}
+function toast(s){var t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+function showPage(i,push){
+ idx=Math.max(0,Math.min(EPS.length-1,i));
+ document.querySelectorAll('article').forEach(function(a,j){a.classList.toggle('active',j===idx)});
+ var info='第 '+EPS[idx].n+' 集 / 共 '+EPS.length+' 集';
+ document.getElementById('pageInfo').textContent=info;
+ document.getElementById('pageInfo2').textContent=info;
+ ['prevBtn','prevBtn2'].forEach(function(id){document.getElementById(id).disabled=idx===0});
+ ['nextBtn','nextBtn2'].forEach(function(id){document.getElementById(id).disabled=idx===EPS.length-1});
+ if(push)history.replaceState(null,'','#ep'+EPS[idx].n);
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function setMode(page){
+ document.body.classList.toggle('page-mode',page);
+ document.getElementById('btnPage').setAttribute('aria-pressed',page);
+ document.getElementById('btnScroll').setAttribute('aria-pressed',!page);
+ if(page)showPage(idx,true);
+}
+document.getElementById('btnPage').onclick=function(){setMode(true)};
+document.getElementById('btnScroll').onclick=function(){setMode(false)};
+['prevBtn','prevBtn2'].forEach(function(id){document.getElementById(id).onclick=function(){showPage(idx-1,true)}});
+['nextBtn','nextBtn2'].forEach(function(id){document.getElementById(id).onclick=function(){showPage(idx+1,true)}});
+document.addEventListener('keydown',function(e){
+ if(!document.body.classList.contains('page-mode'))return;
+ if(e.key==='ArrowRight')showPage(idx+1,true);
+ if(e.key==='ArrowLeft')showPage(idx-1,true);
+});
+var tx=null;
+document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+document.addEventListener('touchend',function(e){
+ if(tx===null||!document.body.classList.contains('page-mode'))return;
+ var dx=e.changedTouches[0].clientX-tx;tx=null;
+ if(dx<-60)showPage(idx+1,true);else if(dx>60)showPage(idx-1,true);
+},{passive:true});
+document.querySelectorAll('[data-share]').forEach(function(b){
+ b.onclick=function(){
+  var n=b.dataset.share,e=EPS.filter(function(x){return x.n==n})[0];
+  var data={title:'《報告教練》第'+n+'集',text:'《報告教練》第'+n+'集：'+e.t+'（大樹教練）',url:epUrl(n)};
+  if(navigator.share){navigator.share(data).catch(function(){})}
+  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){toast('第'+n+'集連結已複製，貼上就能轉發')})}
+  else{toast(data.url)}
+ };
+});
+function fromHash(){
+ var m=location.hash.match(/^#ep(\d+)$/);if(!m)return;
+ var i=EPS.findIndex(function(e){return e.n==m[1]});if(i<0)return;
+ idx=i;
+ if(document.body.classList.contains('page-mode'))showPage(i,false);
+ else{var el=document.getElementById('ep'+m[1]);if(el)setTimeout(function(){el.scrollIntoView()},60)}
+}
+window.addEventListener('hashchange',fromHash);
+document.getElementById('brandTop').addEventListener('click',function(e){
+ e.preventDefault();window.scrollTo({top:0,behavior:'smooth'});
+ setTimeout(function(){if(window.scrollY>2)window.scrollTo({top:0,behavior:'instant'})},700);
+});
+window.addEventListener('scroll',function(){
+ var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
+ document.getElementById('progress').style.width=(p*100)+'%';
+},{passive:true});
+fromHash();
+</script>
+</body>
+</html>

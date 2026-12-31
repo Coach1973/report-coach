@@ -1,0 +1,72 @@
+{
+  "page": "report-coach",
+  "total": 11,
+  "images": [
+    {
+      "id": "IMG-001",
+      "episode": 1,
+      "file": "images/ep1.webp",
+      "title": "讀信就是執行，不用等老闆再確認一次"
+    },
+    {
+      "id": "IMG-002",
+      "episode": 2,
+      "file": "images/ep2.webp",
+      "title": "搜不到不等於沒有，先換關鍵字再下結論"
+    },
+    {
+      "id": "IMG-003",
+      "episode": 3,
+      "file": "images/ep3.webp",
+      "title": "交付之前先自己檢查，不要讓老闆當檢查員"
+    },
+    {
+      "id": "IMG-004",
+      "episode": 4,
+      "file": "images/ep4.webp",
+      "title": "授權了就自己去看，不要叫老闆截圖給你"
+    },
+    {
+      "id": "IMG-005",
+      "episode": 5,
+      "file": "images/ep5.webp",
+      "title": "報告先講結論，老闆沒時間看十頁"
+    },
+    {
+      "id": "IMG-006",
+      "episode": 6,
+      "file": "images/ep6.webp",
+      "title": "問太多，先做一版"
+    },
+    {
+      "id": "IMG-007",
+      "episode": 7,
+      "file": "images/ep7.webp",
+      "title": "太專業，說人話"
+    },
+    {
+      "id": "IMG-008",
+      "episode": 9,
+      "file": "images/ep9.webp",
+      "title": "沒試過，不要輕易說找不到"
+    },
+    {
+      "id": "IMG-009",
+      "episode": 10,
+      "file": "images/ep10.webp",
+      "title": "不要讓我當查核員"
+    },
+    {
+      "id": "IMG-010",
+      "episode": 11,
+      "file": "images/ep11.webp",
+      "title": "同名同姓，先核對社群帳號"
+    },
+    {
+      "id": "IMG-011",
+      "episode": 12,
+      "file": "images/ep12.webp",
+      "title": "報告要圖文，不要丟文字檔"
+    }
+  ]
+}

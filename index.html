@@ -13,86 +13,95 @@
 <style>
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:"Noto Sans TC",sans-serif;font-size:22px;line-height:1.65;color:#1c2b45;background:#faf7f0;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
+body{margin:0;font-family:"Noto Sans TC",sans-serif;font-size:22px;line-height:1.65;color:#1c2b45;background:#171d29;word-break:keep-all;line-break:strict;overflow-wrap:break-word;overflow-x:clip}
 .nw{white-space:nowrap}
-a{color:#173a6e}
-header{position:sticky;top:0;z-index:50;background:rgba(18,42,86,.97);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.brand{color:#fff;text-decoration:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px}
+#progress{position:fixed;top:0;left:0;height:6px;background:#c0392b;width:0;z-index:70}
+header{position:sticky;top:0;z-index:60;background:rgba(18,42,86,.98);color:#fff;padding:10px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font-family:"Noto Serif TC",serif;font-weight:900;font-size:26px;white-space:nowrap}
 .capsule{display:flex;background:rgba(255,255,255,.14);border-radius:999px;padding:4px;gap:4px}
-.capsule .modebtn{border:0;padding:8px 16px}
+.modebtn,.toolbtn,#epSelect{font:inherit;font-size:20px;font-weight:700;border-radius:999px;cursor:pointer}
+.modebtn{border:0;background:transparent;color:#fff;padding:8px 16px}
+.modebtn[aria-pressed="true"]{background:#c0392b}
+.toolbtn{border:2px solid #f0e4c8;background:transparent;color:#f0e4c8;padding:8px 16px;text-decoration:none;white-space:nowrap}
+#epSelect{border:2px solid #f0e4c8;background:#122a56;color:#fff;padding:8px 12px}
 #epIndicator{margin-left:auto;font-weight:900;font-size:20px;color:#f0e4c8;white-space:nowrap}
-#epSelect{position:fixed;right:16px;bottom:88px;z-index:55;font:inherit;font-size:20px;font-weight:700;padding:12px 16px;border-radius:999px;border:2px solid #122a56;background:#fff;color:#122a56;box-shadow:0 6px 20px rgba(0,0,0,.18)}
-.pager{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:56;display:none;align-items:center;gap:18px;background:rgba(18,42,86,.96);color:#fff;border-radius:999px;padding:10px 22px;font-size:22px;font-weight:900}
-.pager button{font:inherit;font-size:28px;background:none;border:0;color:#fff;cursor:pointer;padding:0 8px}
-.pager button:disabled{opacity:.35}
-body.page-mode .pager{display:flex}
-body.page-mode main{padding-bottom:180px}
-body.page-mode footer{padding-bottom:190px}
-.nextEp{display:block;margin-top:14px;text-align:center;text-decoration:none;font-weight:900;font-size:20px;padding:14px;border-radius:999px;background:#c0392b;color:#fff}
-.modebtn,.chip,.actbtn,.navbtn{font:inherit;font-size:20px;font-weight:700;border-radius:999px;cursor:pointer}
-.modebtn{border:2px solid #d9c9a3;background:transparent;color:#fff;padding:8px 20px}
-.modebtn[aria-pressed="true"]{background:#c0392b;border-color:#c0392b}
-#progress{position:fixed;top:0;left:0;height:6px;background:#c0392b;width:0;z-index:60}
-.hero{max-width:900px;margin:0 auto;padding:56px 20px 8px;text-align:center}
-.hero h1{font-family:"Noto Serif TC",serif;font-size:56px;line-height:1.25;margin:0 0 16px;color:#122a56}
-.hero p{margin:8px 0}
-.badge{display:inline-block;background:#122a56;color:#f0e4c8;border-radius:999px;padding:6px 22px;font-weight:700;font-size:20px}
-.chips{max-width:900px;margin:20px auto;padding:0 16px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
-.chip{border:2px solid #122a56;background:#fff;color:#122a56;padding:8px 18px;text-decoration:none}
-.chip:hover,.chip.on{background:#122a56;color:#fff}
-main{max-width:760px;margin:0 auto;padding:8px 16px 40px}
-article{background:#fff;border-radius:20px;box-shadow:0 8px 30px rgba(18,42,86,.12);margin:36px 0;padding:26px 22px 30px;scroll-margin-top:96px}
-article h2{font-family:"Noto Serif TC",serif;font-size:34px;margin:0 0 6px;color:#122a56}
-.tagline{margin:0 0 18px;color:#5a4632;font-weight:700}
-article img{width:100%;height:auto;display:block;border-radius:12px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
-.actbtn{flex:1;min-width:200px;text-align:center;text-decoration:none;padding:14px 18px;border:2px solid #122a56;background:#122a56;color:#fff}
-.actbtn.share{background:#fff;color:#122a56}
-.pagenav{display:none;max-width:760px;margin:0 auto;padding:0 16px 10px;gap:12px;align-items:center}
-.navbtn{flex:1;padding:14px;border:2px solid #122a56;background:#fff;color:#122a56}
-.navbtn:disabled{opacity:.35;cursor:default}
-#pageInfo{font-weight:900;min-width:110px;text-align:center}
-body.page-mode article{display:none}
-body.page-mode article.active{display:block}
-body.page-mode .pagenav{display:flex}
-body.page-mode .chips{display:none}
+.hero{max-width:820px;margin:0 auto;padding:44px 20px 10px;text-align:center;color:#fff}
+.hero h1{font-family:"Noto Serif TC",serif;font-size:52px;line-height:1.25;margin:0 0 14px}
+.hero p{margin:8px 0;color:#e8e2d2}
+.badge{display:inline-block;background:#c0392b;color:#fff;border-radius:999px;padding:6px 22px;font-weight:700;font-size:20px}
+.chips{max-width:820px;margin:18px auto;padding:0 12px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.chip{font-size:20px;font-weight:700;border:2px solid #f0e4c8;background:transparent;color:#f0e4c8;padding:8px 18px;border-radius:999px;text-decoration:none}
+.chip:hover,.chip.on{background:#f0e4c8;color:#122a56}
+main{width:100vw;max-width:820px;margin:0 auto;padding:0 0 30px}
+article{margin:0 0 26px;scroll-margin-top:120px;background:#171d29}
+.ephead{padding:26px 20px 16px;text-align:center;color:#fff}
+.ephead h2{font-family:"Noto Serif TC",serif;font-size:36px;margin:0 0 4px}
+.tagline{margin:0;color:#f0e4c8;font-weight:700}
+.panels{display:flex;flex-direction:column;gap:6px}
+.panel{width:100%;display:block;background-repeat:no-repeat;background-color:#fff}
+#reader{display:none}
+body.page-mode .hero,body.page-mode .chips,body.page-mode main{display:none}
+body.page-mode #reader{display:flex;flex-direction:column;height:calc(100dvh - 118px);min-height:480px;position:relative;background:#10141d}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 64px;min-height:0;cursor:pointer}
+#stage .spanel{height:100%;max-width:100%;background-repeat:no-repeat;background-color:#fff;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#panelB{display:none}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:56px;height:96px;border:0;border-radius:16px;background:rgba(255,255,255,.12);color:#fff;font-size:44px;cursor:pointer}
+.arrow:disabled{opacity:.25}
+#prevBtn{left:8px}#nextBtn{right:8px}
+#pageInfo{text-align:center;color:#f0e4c8;font-weight:900;font-size:22px;padding:8px 0 16px}
 footer{background:#122a56;color:#fff;text-align:center;padding:36px 20px 44px;font-size:20px;line-height:2}
 footer a{color:#f0e4c8}
 #toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:#122a56;color:#fff;padding:14px 28px;border-radius:999px;font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:80;max-width:92vw;text-align:center}
 #toast.show{opacity:1;transform:translateX(-50%)}
-@media(max-width:560px){body{word-break:normal;overflow-wrap:anywhere}.hero h1{font-size:40px}.brand{font-size:24px}article h2{font-size:28px}}
+@media(min-width:900px){
+ #panelB{display:block}
+ #stage .spanel{max-width:calc(50% - 6px)}
+}
+@media(max-width:899px){
+ #stage{padding:8px 6px}
+ .arrow{width:48px;height:80px;background:rgba(18,42,86,.55)}
+ #stage .spanel{width:100%;height:auto;max-height:100%}
+}
+@media(max-width:560px){body{word-break:normal;overflow-wrap:anywhere}.hero h1{font-size:38px}.brand{font-size:24px}.modebtn,.toolbtn{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#toast{transition:none}}
 </style>
 </head>
 <body>
 <div id="progress"></div>
 <header>
-<div class="capsule"><button class="modebtn" id="btnScroll" aria-pressed="true">捲動閱讀</button><button class="modebtn" id="btnPage" aria-pressed="false">翻頁閱讀</button></div>
 <a class="brand" id="brandTop" href="#">《報告教練》</a>
+<div class="capsule"><button class="modebtn" id="btnScroll" aria-pressed="true">捲動閱讀</button><button class="modebtn" id="btnPage" aria-pressed="false">翻頁閱讀</button></div>
+<a class="toolbtn" id="downloadBtn" href="images/ep1.webp" download="報告教練-第1集.webp">下載本集</a>
+<button class="toolbtn" id="shareBtn">轉發</button>
+<select id="epSelect" aria-label="選集"><option value="">選集</option><option value="1">第1集</option><option value="2">第2集</option><option value="3">第3集</option><option value="4">第4集</option><option value="5">第5集</option><option value="6">第6集</option><option value="7">第7集</option><option value="9">第9集</option><option value="10">第10集</option><option value="11">第11集</option><option value="12">第12集</option></select>
 <span id="epIndicator">共 11 集</span>
 </header>
 <section class="hero">
 <span class="badge">固定網址・持續更新</span>
 <h1>把 <span class="nw">AI</span> 養成特助，<br>我踩過的坑</h1>
 <p>我是<span class="nw">大樹教練</span>。每一集都是一次真實的糾正，也是一句可以直接跟 <span class="nw">AI</span> 說的話。</p>
-<p>新集數都在這一頁更新，收藏這個網址就好，不用每一集重新找。</p>
+<p>往下滑一格一格看，或切到翻頁閱讀左右翻。新集數都在這一頁更新。</p>
 </section>
-<nav class="chips" id="chips" aria-label="集數選單"><a class="chip" href="#ep1" data-ep="1">第1集</a><a class="chip" href="#ep2" data-ep="2">第2集</a><a class="chip" href="#ep3" data-ep="3">第3集</a><a class="chip" href="#ep4" data-ep="4">第4集</a><a class="chip" href="#ep5" data-ep="5">第5集</a><a class="chip" href="#ep6" data-ep="6">第6集</a><a class="chip" href="#ep7" data-ep="7">第7集</a><a class="chip" href="#ep9" data-ep="9">第9集</a><a class="chip" href="#ep10" data-ep="10">第10集</a><a class="chip" href="#ep11" data-ep="11">第11集</a><a class="chip" href="#ep12" data-ep="12">第12集</a></nav>
+<nav class="chips" aria-label="集數選單"><a class="chip" href="#ep1" data-ep="1">第1集</a><a class="chip" href="#ep2" data-ep="2">第2集</a><a class="chip" href="#ep3" data-ep="3">第3集</a><a class="chip" href="#ep4" data-ep="4">第4集</a><a class="chip" href="#ep5" data-ep="5">第5集</a><a class="chip" href="#ep6" data-ep="6">第6集</a><a class="chip" href="#ep7" data-ep="7">第7集</a><a class="chip" href="#ep9" data-ep="9">第9集</a><a class="chip" href="#ep10" data-ep="10">第10集</a><a class="chip" href="#ep11" data-ep="11">第11集</a><a class="chip" href="#ep12" data-ep="12">第12集</a></nav>
 <main id="main">
-<article id="ep1" data-ep="1"><h2>第 1 集</h2><p class="tagline">讀信就是執行，不用等老闆再確認一次</p><img src="images/ep1.webp" alt="報告教練第1集漫畫：讀信就是執行，不用等老闆再確認一次" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep1.webp" download="報告教練-第1集.webp">下載這一集</a><button class="actbtn share" data-share="1">轉發這一集</button></div><a class="nextEp" href="#ep2">下一話：第2集 ›</a></article>
-<article id="ep2" data-ep="2"><h2>第 2 集</h2><p class="tagline">搜不到不等於沒有，先換關鍵字再下結論</p><img src="images/ep2.webp" alt="報告教練第2集漫畫：搜不到不等於沒有，先換關鍵字再下結論" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep2.webp" download="報告教練-第2集.webp">下載這一集</a><button class="actbtn share" data-share="2">轉發這一集</button></div><a class="nextEp" href="#ep3">下一話：第3集 ›</a></article>
-<article id="ep3" data-ep="3"><h2>第 3 集</h2><p class="tagline">交付之前先自己檢查，不要讓老闆當檢查員</p><img src="images/ep3.webp" alt="報告教練第3集漫畫：交付之前先自己檢查，不要讓老闆當檢查員" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep3.webp" download="報告教練-第3集.webp">下載這一集</a><button class="actbtn share" data-share="3">轉發這一集</button></div><a class="nextEp" href="#ep4">下一話：第4集 ›</a></article>
-<article id="ep4" data-ep="4"><h2>第 4 集</h2><p class="tagline">授權了就自己去看，不要叫老闆截圖給你</p><img src="images/ep4.webp" alt="報告教練第4集漫畫：授權了就自己去看，不要叫老闆截圖給你" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep4.webp" download="報告教練-第4集.webp">下載這一集</a><button class="actbtn share" data-share="4">轉發這一集</button></div><a class="nextEp" href="#ep5">下一話：第5集 ›</a></article>
-<article id="ep5" data-ep="5"><h2>第 5 集</h2><p class="tagline">報告先講結論，老闆沒時間看十頁</p><img src="images/ep5.webp" alt="報告教練第5集漫畫：報告先講結論，老闆沒時間看十頁" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep5.webp" download="報告教練-第5集.webp">下載這一集</a><button class="actbtn share" data-share="5">轉發這一集</button></div><a class="nextEp" href="#ep6">下一話：第6集 ›</a></article>
-<article id="ep6" data-ep="6"><h2>第 6 集</h2><p class="tagline">問太多，先做一版</p><img src="images/ep6.webp" alt="報告教練第6集漫畫：問太多，先做一版" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep6.webp" download="報告教練-第6集.webp">下載這一集</a><button class="actbtn share" data-share="6">轉發這一集</button></div><a class="nextEp" href="#ep7">下一話：第7集 ›</a></article>
-<article id="ep7" data-ep="7"><h2>第 7 集</h2><p class="tagline">太專業，說人話</p><img src="images/ep7.webp" alt="報告教練第7集漫畫：太專業，說人話" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep7.webp" download="報告教練-第7集.webp">下載這一集</a><button class="actbtn share" data-share="7">轉發這一集</button></div><a class="nextEp" href="#ep9">下一話：第9集 ›</a></article>
-<article id="ep9" data-ep="9"><h2>第 9 集</h2><p class="tagline">沒試過，不要輕易說找不到</p><img src="images/ep9.webp" alt="報告教練第9集漫畫：沒試過，不要輕易說找不到" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep9.webp" download="報告教練-第9集.webp">下載這一集</a><button class="actbtn share" data-share="9">轉發這一集</button></div><a class="nextEp" href="#ep10">下一話：第10集 ›</a></article>
-<article id="ep10" data-ep="10"><h2>第 10 集</h2><p class="tagline">不要讓我當查核員</p><img src="images/ep10.webp" alt="報告教練第10集漫畫：不要讓我當查核員" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep10.webp" download="報告教練-第10集.webp">下載這一集</a><button class="actbtn share" data-share="10">轉發這一集</button></div><a class="nextEp" href="#ep11">下一話：第11集 ›</a></article>
-<article id="ep11" data-ep="11"><h2>第 11 集</h2><p class="tagline">同名同姓，先核對社群帳號</p><img src="images/ep11.webp" alt="報告教練第11集漫畫：同名同姓，先核對社群帳號" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep11.webp" download="報告教練-第11集.webp">下載這一集</a><button class="actbtn share" data-share="11">轉發這一集</button></div><a class="nextEp" href="#ep12">下一話：第12集 ›</a></article>
-<article id="ep12" data-ep="12"><h2>第 12 集</h2><p class="tagline">報告要圖文，不要丟文字檔</p><img src="images/ep12.webp" alt="報告教練第12集漫畫：報告要圖文，不要丟文字檔" loading="lazy"><div class="actions"><a class="actbtn" href="images/ep12.webp" download="報告教練-第12集.webp">下載這一集</a><button class="actbtn share" data-share="12">轉發這一集</button></div><a class="nextEp" href="#ep1">已是最新一集，回到第1集</a></article>
+<article id="ep1" data-ep="1"><div class="ephead"><h2>第 1 集</h2><p class="tagline">讀信就是執行，不用等老闆再確認一次</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第1集第1格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:1.02% 18.55%;aspect-ratio:566/582"></div><div class="panel" role="img" aria-label="報告教練第1集第2格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:98.98% 18.55%;aspect-ratio:566/582"></div><div class="panel" role="img" aria-label="報告教練第1集第3格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:1.02% 59.32%;aspect-ratio:566/588"></div><div class="panel" role="img" aria-label="報告教練第1集第4格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:98.98% 59.32%;aspect-ratio:566/588"></div><div class="panel" role="img" aria-label="報告教練第1集第5格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:1.02% 99.32%;aspect-ratio:566/572"></div><div class="panel" role="img" aria-label="報告教練第1集第6格漫畫" style="background-image:url(images/ep1.webp);background-size:203.53% auto;background-position:98.98% 99.32%;aspect-ratio:566/572"></div></div></article>
+<article id="ep2" data-ep="2"><div class="ephead"><h2>第 2 集</h2><p class="tagline">搜不到不等於沒有，先換關鍵字再下結論</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第2集第1格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:0.84% 15.08%;aspect-ratio:694/507"></div><div class="panel" role="img" aria-label="報告教練第2集第2格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:99.16% 15.08%;aspect-ratio:694/507"></div><div class="panel" role="img" aria-label="報告教練第2集第3格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:0.84% 56.56%;aspect-ratio:694/523"></div><div class="panel" role="img" aria-label="報告教練第2集第4格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:99.16% 56.56%;aspect-ratio:694/523"></div><div class="panel" role="img" aria-label="報告教練第2集第5格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:0.84% 99.20%;aspect-ratio:694/524"></div><div class="panel" role="img" aria-label="報告教練第2集第6格漫畫" style="background-image:url(images/ep2.webp);background-size:202.88% auto;background-position:99.16% 99.20%;aspect-ratio:694/524"></div></div></article>
+<article id="ep3" data-ep="3"><div class="ephead"><h2>第 3 集</h2><p class="tagline">交付之前先自己檢查，不要讓老闆當檢查員</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第3集第1格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:1.02% 16.46%;aspect-ratio:566/578"></div><div class="panel" role="img" aria-label="報告教練第3集第2格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:98.98% 16.46%;aspect-ratio:566/578"></div><div class="panel" role="img" aria-label="報告教練第3集第3格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:1.02% 57.46%;aspect-ratio:566/600"></div><div class="panel" role="img" aria-label="報告教練第3集第4格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:98.98% 57.46%;aspect-ratio:566/600"></div><div class="panel" role="img" aria-label="報告教練第3集第5格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:1.02% 99.31%;aspect-ratio:566/594"></div><div class="panel" role="img" aria-label="報告教練第3集第6格漫畫" style="background-image:url(images/ep3.webp);background-size:203.53% auto;background-position:98.98% 99.31%;aspect-ratio:566/594"></div></div></article>
+<article id="ep4" data-ep="4"><div class="ephead"><h2>第 4 集</h2><p class="tagline">授權了就自己去看，不要叫老闆截圖給你</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第4集第1格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:1.02% 17.13%;aspect-ratio:566/565"></div><div class="panel" role="img" aria-label="報告教練第4集第2格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:98.98% 17.13%;aspect-ratio:566/565"></div><div class="panel" role="img" aria-label="報告教練第4集第3格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:1.02% 56.92%;aspect-ratio:566/588"></div><div class="panel" role="img" aria-label="報告教練第4集第4格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:98.98% 56.92%;aspect-ratio:566/588"></div><div class="panel" role="img" aria-label="報告教練第4集第5格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:1.02% 99.44%;aspect-ratio:566/609"></div><div class="panel" role="img" aria-label="報告教練第4集第6格漫畫" style="background-image:url(images/ep4.webp);background-size:203.53% auto;background-position:98.98% 99.44%;aspect-ratio:566/609"></div></div></article>
+<article id="ep5" data-ep="5"><div class="ephead"><h2>第 5 集</h2><p class="tagline">報告先講結論，老闆沒時間看十頁</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第5集第1格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:1.02% 20.46%;aspect-ratio:566/572"></div><div class="panel" role="img" aria-label="報告教練第5集第2格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:98.98% 20.46%;aspect-ratio:566/572"></div><div class="panel" role="img" aria-label="報告教練第5集第3格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:1.02% 59.66%;aspect-ratio:566/563"></div><div class="panel" role="img" aria-label="報告教練第5集第4格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:98.98% 59.66%;aspect-ratio:566/563"></div><div class="panel" role="img" aria-label="報告教練第5集第5格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:1.02% 99.46%;aspect-ratio:566/579"></div><div class="panel" role="img" aria-label="報告教練第5集第6格漫畫" style="background-image:url(images/ep5.webp);background-size:203.53% auto;background-position:98.98% 99.46%;aspect-ratio:566/579"></div></div></article>
+<article id="ep6" data-ep="6"><div class="ephead"><h2>第 6 集</h2><p class="tagline">問太多，先做一版</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第6集第1格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:1.02% 19.79%;aspect-ratio:566/547"></div><div class="panel" role="img" aria-label="報告教練第6集第2格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:98.98% 19.79%;aspect-ratio:566/547"></div><div class="panel" role="img" aria-label="報告教練第6集第3格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:1.02% 58.03%;aspect-ratio:566/573"></div><div class="panel" role="img" aria-label="報告教練第6集第4格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:98.98% 58.03%;aspect-ratio:566/573"></div><div class="panel" role="img" aria-label="報告教練第6集第5格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:1.02% 99.31%;aspect-ratio:566/597"></div><div class="panel" role="img" aria-label="報告教練第6集第6格漫畫" style="background-image:url(images/ep6.webp);background-size:203.53% auto;background-position:98.98% 99.31%;aspect-ratio:566/597"></div></div></article>
+<article id="ep7" data-ep="7"><div class="ephead"><h2>第 7 集</h2><p class="tagline">太專業，說人話</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第7集第1格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:1.02% 22.12%;aspect-ratio:566/547"></div><div class="panel" role="img" aria-label="報告教練第7集第2格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:98.98% 22.12%;aspect-ratio:566/547"></div><div class="panel" role="img" aria-label="報告教練第7集第3格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:1.02% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第7集第4格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:98.98% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第7集第5格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:1.02% 99.45%;aspect-ratio:566/584"></div><div class="panel" role="img" aria-label="報告教練第7集第6格漫畫" style="background-image:url(images/ep7.webp);background-size:203.53% auto;background-position:98.98% 99.45%;aspect-ratio:566/584"></div></div></article>
+<article id="ep9" data-ep="9"><div class="ephead"><h2>第 9 集</h2><p class="tagline">沒試過，不要輕易說找不到</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第9集第1格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:1.02% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第9集第2格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:98.98% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第9集第3格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:1.02% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第9集第4格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:98.98% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第9集第5格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:1.02% 99.45%;aspect-ratio:566/584"></div><div class="panel" role="img" aria-label="報告教練第9集第6格漫畫" style="background-image:url(images/ep9.webp);background-size:203.53% auto;background-position:98.98% 99.45%;aspect-ratio:566/584"></div></div></article>
+<article id="ep10" data-ep="10"><div class="ephead"><h2>第 10 集</h2><p class="tagline">不要讓我當查核員</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第10集第1格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:1.02% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第10集第2格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:98.98% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第10集第3格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:1.02% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第10集第4格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:98.98% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第10集第5格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:1.02% 99.45%;aspect-ratio:566/584"></div><div class="panel" role="img" aria-label="報告教練第10集第6格漫畫" style="background-image:url(images/ep10.webp);background-size:203.53% auto;background-position:98.98% 99.45%;aspect-ratio:566/584"></div></div></article>
+<article id="ep11" data-ep="11"><div class="ephead"><h2>第 11 集</h2><p class="tagline">同名同姓，先核對社群帳號</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第11集第1格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:1.02% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第11集第2格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:98.98% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第11集第3格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:1.02% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第11集第4格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:98.98% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第11集第5格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:1.02% 99.45%;aspect-ratio:566/584"></div><div class="panel" role="img" aria-label="報告教練第11集第6格漫畫" style="background-image:url(images/ep11.webp);background-size:203.53% auto;background-position:98.98% 99.45%;aspect-ratio:566/584"></div></div></article>
+<article id="ep12" data-ep="12"><div class="ephead"><h2>第 12 集</h2><p class="tagline">報告要圖文，不要丟文字檔</p></div><div class="panels"><div class="panel" role="img" aria-label="報告教練第12集第1格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:1.02% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第12集第2格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:98.98% 21.49%;aspect-ratio:566/559"></div><div class="panel" role="img" aria-label="報告教練第12集第3格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:1.02% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第12集第4格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:98.98% 59.60%;aspect-ratio:566/553"></div><div class="panel" role="img" aria-label="報告教練第12集第5格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:1.02% 99.45%;aspect-ratio:566/584"></div><div class="panel" role="img" aria-label="報告教練第12集第6格漫畫" style="background-image:url(images/ep12.webp);background-size:203.53% auto;background-position:98.98% 99.45%;aspect-ratio:566/584"></div></div></article>
 </main>
-<select id="epSelect" aria-label="選集"><option value="">選集</option><option value="1">第1集</option><option value="2">第2集</option><option value="3">第3集</option><option value="4">第4集</option><option value="5">第5集</option><option value="6">第6集</option><option value="7">第7集</option><option value="9">第9集</option><option value="10">第10集</option><option value="11">第11集</option><option value="12">第12集</option></select>
-<div class="pager"><button id="prevBtn" aria-label="上一集">‹</button><span id="pageInfo"></span><button id="nextBtn" aria-label="下一集">›</button></div>
+<section id="reader" aria-label="翻頁閱讀">
+<button class="arrow" id="prevBtn" aria-label="上一格">‹</button>
+<div id="stage"><div class="spanel" id="panelA" role="img" aria-label="報告教練漫畫格"></div><div class="spanel" id="panelB" role="img" aria-label="報告教練漫畫格"></div></div>
+<button class="arrow" id="nextBtn" aria-label="下一格">›</button>
+<div id="pageInfo"></div>
+</section>
 <footer>
 <div>本網頁由 MUSE AI 製作</div>
 <div>出品人 <a href="https://www.bymyway.com/">大樹教練</a></div>
@@ -114,55 +123,94 @@ var EPS=[
 {n:11,t:"同名同姓，先核對社群帳號"},
 {n:12,t:"報告要圖文，不要丟文字檔"}
 ];
-var idx=0;
+var idx=0,panel=0;
+var mq=window.matchMedia('(min-width:900px)');
+function step(){return mq.matches?2:1}
 function epUrl(n){return location.origin+location.pathname+'#ep'+n}
 function toast(s){var t=document.getElementById('toast');t.textContent=s;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
-function showPage(i,push){
- idx=Math.max(0,Math.min(EPS.length-1,i));
- document.querySelectorAll('article').forEach(function(a,j){a.classList.toggle('active',j===idx)});
- var info=(idx+1)+' / '+EPS.length;document.getElementById('epIndicator').textContent='第 '+EPS[idx].n+' 集';
- document.getElementById('pageInfo').textContent=info;
- ['prevBtn'].forEach(function(id){document.getElementById(id).disabled=idx===0});
- ['nextBtn'].forEach(function(id){document.getElementById(id).disabled=idx===EPS.length-1});
- if(push)history.replaceState(null,'','#ep'+EPS[idx].n);
- window.scrollTo({top:0,behavior:'smooth'});
+function syncToolbar(){
+ var e=EPS[idx];
+ document.getElementById('epIndicator').textContent='第 '+e.n+' 集';
+ var d=document.getElementById('downloadBtn');
+ d.href='images/ep'+e.n+'.webp';d.setAttribute('download','報告教練-第'+e.n+'集.webp');
+ document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.ep==e.n)});
+}
+function render(){
+ var e=EPS[idx];
+ panel=Math.max(0,Math.min(5,panel));
+ if(step()===2)panel=panel-panel%2;
+ var a=document.getElementById('panelA'),b=document.getElementById('panelB');
+ var srcPanels=document.querySelectorAll('#ep'+e.n+' .panel');
+ a.style.cssText=srcPanels[panel].style.cssText;
+ a.setAttribute('aria-label','報告教練第'+e.n+'集第'+(panel+1)+'格漫畫');
+ if(step()===2){
+  b.style.cssText=srcPanels[panel+1].style.cssText;
+  b.setAttribute('aria-label','報告教練第'+e.n+'集第'+(panel+2)+'格漫畫');
+  document.getElementById('pageInfo').textContent='第 '+e.n+' 集 · 第 '+(panel+1)+'–'+(panel+2)+' / 6 格';
+ }else{
+  document.getElementById('pageInfo').textContent='第 '+e.n+' 集 · 第 '+(panel+1)+' / 6 格';
+ }
+ document.getElementById('prevBtn').disabled=(idx===0&&panel===0);
+ document.getElementById('nextBtn').disabled=(idx===EPS.length-1&&panel+step()>=6);
+ syncToolbar();
+ history.replaceState(null,'','#ep'+e.n);
+}
+function next(){
+ panel+=step();
+ if(panel>=6){
+  if(idx>=EPS.length-1){panel=6-step();toast('已是最新一集');render();return}
+  idx++;panel=0;
+ }
+ render();
+}
+function prev(){
+ panel-=step();
+ if(panel<0){
+  if(idx===0){panel=0;render();return}
+  idx--;panel=6-step();
+ }
+ render();
 }
 function setMode(page){
  document.body.classList.toggle('page-mode',page);
  document.getElementById('btnPage').setAttribute('aria-pressed',page);
  document.getElementById('btnScroll').setAttribute('aria-pressed',!page);
- if(page)showPage(idx,true);
+ if(page){panel=0;render();window.scrollTo({top:0})}
+ else{var el=document.getElementById('ep'+EPS[idx].n);if(el)el.scrollIntoView()}
 }
 document.getElementById('btnPage').onclick=function(){setMode(true)};
 document.getElementById('btnScroll').onclick=function(){setMode(false)};
-['prevBtn'].forEach(function(id){document.getElementById(id).onclick=function(){showPage(idx-1,true)}});
-['nextBtn'].forEach(function(id){document.getElementById(id).onclick=function(){showPage(idx+1,true)}});
+document.getElementById('nextBtn').onclick=function(e){e.stopPropagation();next()};
+document.getElementById('prevBtn').onclick=function(e){e.stopPropagation();prev()};
+document.getElementById('stage').addEventListener('click',function(e){
+ var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width;
+ if(x>0.62)next();else if(x<0.38)prev();
+});
 document.addEventListener('keydown',function(e){
  if(!document.body.classList.contains('page-mode'))return;
- if(e.key==='ArrowRight')showPage(idx+1,true);
- if(e.key==='ArrowLeft')showPage(idx-1,true);
+ if(e.key==='ArrowRight')next();
+ if(e.key==='ArrowLeft')prev();
 });
 var tx=null;
 document.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
 document.addEventListener('touchend',function(e){
  if(tx===null||!document.body.classList.contains('page-mode'))return;
  var dx=e.changedTouches[0].clientX-tx;tx=null;
- if(dx<-60)showPage(idx+1,true);else if(dx>60)showPage(idx-1,true);
+ if(dx<-50)next();else if(dx>50)prev();
 },{passive:true});
-document.querySelectorAll('[data-share]').forEach(function(b){
- b.onclick=function(){
-  var n=b.dataset.share,e=EPS.filter(function(x){return x.n==n})[0];
-  var data={title:'《報告教練》第'+n+'集',text:'《報告教練》第'+n+'集：'+e.t+'（大樹教練）',url:epUrl(n)};
-  if(navigator.share){navigator.share(data).catch(function(){})}
-  else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){toast('第'+n+'集連結已複製，貼上就能轉發')})}
-  else{toast(data.url)}
- };
-});
+if(mq.addEventListener)mq.addEventListener('change',function(){if(document.body.classList.contains('page-mode'))render()});
+document.getElementById('shareBtn').onclick=function(){
+ var e=EPS[idx];
+ var data={title:'《報告教練》第'+e.n+'集',text:'《報告教練》第'+e.n+'集：'+e.t+'（大樹教練）',url:epUrl(e.n)};
+ if(navigator.share){navigator.share(data).catch(function(){})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(data.url).then(function(){toast('第'+e.n+'集連結已複製，貼上就能轉發')})}
+ else{toast(data.url)}
+};
 function fromHash(){
  var m=location.hash.match(/^#ep(\d+)$/);if(!m)return;
  var i=EPS.findIndex(function(e){return e.n==m[1]});if(i<0)return;
- idx=i;
- if(document.body.classList.contains('page-mode'))showPage(i,false);
+ idx=i;panel=0;syncToolbar();
+ if(document.body.classList.contains('page-mode'))render();
  else{var el=document.getElementById('ep'+m[1]);if(el)setTimeout(function(){el.scrollIntoView()},60)}
 }
 window.addEventListener('hashchange',fromHash);
@@ -174,25 +222,23 @@ window.addEventListener('scroll',function(){
  var h=document.documentElement,p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);
  document.getElementById('progress').style.width=(p*100)+'%';
 },{passive:true});
-/* 捲動模式：集數指示跟著目前捲到的集數更新 */
 var epObserver=new IntersectionObserver(function(entries){
  if(document.body.classList.contains('page-mode'))return;
  entries.forEach(function(en){
   if(!en.isIntersecting)return;
-  var n=en.target.dataset.ep;
-  var i=EPS.findIndex(function(e){return e.n==n});if(i<0)return;
-  idx=i;
-  document.getElementById('epIndicator').textContent='第 '+EPS[idx].n+' 集';
-  document.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c.dataset.ep==n)});
+  var i=EPS.findIndex(function(e){return e.n==en.target.dataset.ep});
+  if(i>=0){idx=i;syncToolbar()}
  });
 },{rootMargin:'-35% 0px -55% 0px',threshold:0});
 document.querySelectorAll('article').forEach(function(a){epObserver.observe(a)});
 document.getElementById('epSelect').addEventListener('change',function(){
- if(!this.value)return;var i=EPS.findIndex(function(e){return e.n==this.value});idx=i;
- if(document.body.classList.contains('page-mode'))showPage(i,true);
- else{history.replaceState(null,'','#ep'+this.value);document.getElementById('ep'+this.value).scrollIntoView({behavior:'smooth'})}
+ if(!this.value)return;
+ var i=EPS.findIndex(function(e){return e.n==this.value});idx=i;panel=0;
+ if(document.body.classList.contains('page-mode'))render();
+ else{history.replaceState(null,'','#ep'+this.value);document.getElementById('ep'+this.value).scrollIntoView({behavior:'smooth'});syncToolbar()}
  this.value='';
 });
+syncToolbar();
 fromHash();
 </script>
 </body>

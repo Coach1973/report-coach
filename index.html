@@ -455,7 +455,7 @@ body[data-mode="swipe"] footer{display:none}
   <section id="bookView" aria-label="整集繪本閱讀">
     <aside class="sidebar">
       <div class="sidebar-head">
-        <h2>《報告教練》共 11 集</h2>
+        <h2 id="sidebarCount">《報告教練》</h2>
         <p>點左邊秒換集・鍵盤 ← → 翻集・點圖可逐格放大</p>
       </div>
       <div class="ep-list" id="sidebarList"></div>
@@ -534,7 +534,7 @@ body[data-mode="swipe"] footer{display:none}
 <div id="toast" role="status"></div>
 
 <script>
-const EPS = [
+const FALLBACK_EPS = [
   {n:1,  t:"讀信就是執行，不用等老闆再確認一次"},
   {n:2,  t:"搜不到不等於沒有，先換關鍵字再下結論"},
   {n:3,  t:"交付之前先自己檢查，不要讓老闆當檢查員"},
@@ -547,21 +547,23 @@ const EPS = [
   {n:11, t:"同名同姓，先核對社群帳號"},
   {n:12, t:"報告要圖文，不要丟文字檔"}
 ];
+let EPS = FALLBACK_EPS;
 
 const STORAGE_KEY = "report_coach_preview_v1";
 const isDesktop = () => window.matchMedia("(min-width: 900px)").matches;
 let state = { idx: 0, mode: isDesktop() ? "book" : "webtoon" };
 
-try {
-  const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
-  if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < EPS.length) {
-    state.idx = saved.idx;
-  }
-  if (saved && ["book", "webtoon", "swipe"].includes(saved.mode)) {
-    // Respect device default on first load unless user explicitly chose on same device class
-    if (saved.device === (isDesktop() ? "desktop" : "mobile")) state.mode = saved.mode;
-  }
-} catch (_) {}
+function loadSavedState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+    if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < EPS.length) {
+      state.idx = saved.idx;
+    }
+    if (saved && ["book", "webtoon", "swipe"].includes(saved.mode)) {
+      if (saved.device === (isDesktop() ? "desktop" : "mobile")) state.mode = saved.mode;
+    }
+  } catch (_) {}
+}
 
 function saveState() {
   try {
@@ -599,63 +601,71 @@ const sidebarList = document.getElementById("sidebarList");
 const wtChips = document.getElementById("wtChips");
 const wtStream = document.getElementById("wtStream");
 
-EPS.forEach((ep, i) => {
-  // Select dropdown
-  const opt = document.createElement("option");
-  opt.value = i;
-  opt.textContent = `第 ${ep.n} 集`;
-  epSelect.appendChild(opt);
+function buildEpisodesDOM() {
+  document.getElementById("sidebarCount").textContent = `《報告教練》共 ${EPS.length} 集`;
+  epSelect.innerHTML = "";
+  sidebarList.innerHTML = "";
+  wtChips.innerHTML = "";
+  wtStream.innerHTML = "";
 
-  // Desktop sidebar item
-  const btn = document.createElement("button");
-  btn.className = "ep-item";
-  btn.dataset.idx = i;
-  btn.innerHTML = `<span class="ep-num">EP ${ep.n}</span><span class="ep-title">${ep.t}</span>`;
-  btn.onclick = () => goToEpisode(i);
-  sidebarList.appendChild(btn);
+  EPS.forEach((ep, i) => {
+    // Select dropdown
+    const opt = document.createElement("option");
+    opt.value = i;
+    opt.textContent = `第 ${ep.n} 集`;
+    epSelect.appendChild(opt);
 
-  // Webtoon chip
-  const chip = document.createElement("a");
-  chip.className = "wt-chip";
-  chip.href = `#ep${ep.n}`;
-  chip.dataset.idx = i;
-  chip.textContent = `第 ${ep.n} 集`;
-  chip.onclick = (e) => {
-    e.preventDefault();
-    state.idx = i;
-    saveState();
-    syncUI();
-    document.getElementById(`ep${ep.n}`).scrollIntoView({ behavior: "smooth" });
-  };
-  wtChips.appendChild(chip);
+    // Desktop sidebar item
+    const btn = document.createElement("button");
+    btn.className = "ep-item";
+    btn.dataset.idx = i;
+    btn.innerHTML = `<span class="ep-num">EP ${ep.n}</span><span class="ep-title">${ep.t}</span>`;
+    btn.onclick = () => goToEpisode(i);
+    sidebarList.appendChild(btn);
 
-  // Webtoon article with 6 crisp sliced images
-  const art = document.createElement("article");
-  art.className = "wt-ep";
-  art.id = `ep${ep.n}`;
-  art.dataset.idx = i;
-  let panelsHtml = "";
-  for (let p = 1; p <= 6; p++) {
-    panelsHtml += `<div class="wt-panel-card"><img src="images/panels/ep${ep.n}-${p}.webp" alt="報告教練第${ep.n}集第${p}格" loading="${i === 0 && p <= 2 ? 'eager' : 'lazy'}" decoding="async"></div>`;
-  }
-  const nextEp = EPS[i + 1];
-  art.innerHTML = `
-    <div class="wt-ep-head">
-      <span class="wt-ep-num">第 ${ep.n} 集</span>
-      <h2>${ep.t}</h2>
-    </div>
-    <div class="wt-panels">${panelsHtml}</div>
-    <div class="wt-end-card">
-      <p class="wt-end-quote">「${ep.t}」</p>
-      <div class="wt-end-actions">
-        <a class="pill-btn" href="images/ep${ep.n}.webp" download="報告教練-第${ep.n}集.webp">下載完整六格</a>
-        <button class="pill-btn primary" data-share="${i}">分享這集</button>
-        ${nextEp ? `<button class="pill-btn" data-jump="${i + 1}">看第 ${nextEp.n} 集 ↓</button>` : `<span class="pill-btn" style="opacity:.6;cursor:default">已是最新一集</span>`}
+    // Webtoon chip
+    const chip = document.createElement("a");
+    chip.className = "wt-chip";
+    chip.href = `#ep${ep.n}`;
+    chip.dataset.idx = i;
+    chip.textContent = `第 ${ep.n} 集`;
+    chip.onclick = (e) => {
+      e.preventDefault();
+      state.idx = i;
+      saveState();
+      syncUI();
+      document.getElementById(`ep${ep.n}`).scrollIntoView({ behavior: "smooth" });
+    };
+    wtChips.appendChild(chip);
+
+    // Webtoon article with 6 crisp sliced images
+    const art = document.createElement("article");
+    art.className = "wt-ep";
+    art.id = `ep${ep.n}`;
+    art.dataset.idx = i;
+    let panelsHtml = "";
+    for (let p = 1; p <= 6; p++) {
+      panelsHtml += `<div class="wt-panel-card"><img src="images/panels/ep${ep.n}-${p}.webp" alt="報告教練第${ep.n}集第${p}格" loading="${i === 0 && p <= 2 ? 'eager' : 'lazy'}" decoding="async"></div>`;
+    }
+    const nextEp = EPS[i + 1];
+    art.innerHTML = `
+      <div class="wt-ep-head">
+        <span class="wt-ep-num">第 ${ep.n} 集</span>
+        <h2>${ep.t}</h2>
       </div>
-    </div>
-  `;
-  wtStream.appendChild(art);
-});
+      <div class="wt-panels">${panelsHtml}</div>
+      <div class="wt-end-card">
+        <p class="wt-end-quote">「${ep.t}」</p>
+        <div class="wt-end-actions">
+          <a class="pill-btn" href="images/ep${ep.n}.webp" download="報告教練-第${ep.n}集.webp">下載完整六格</a>
+          <button class="pill-btn primary" data-share="${i}">分享這集</button>
+          ${nextEp ? `<button class="pill-btn" data-jump="${i + 1}">看第 ${nextEp.n} 集 ↓</button>` : `<span class="pill-btn" style="opacity:.6;cursor:default">已是最新一集</span>`}
+        </div>
+      </div>
+    `;
+    wtStream.appendChild(art);
+  });
+}
 
 wtStream.addEventListener("click", (e) => {
   const s = e.target.closest("[data-share]");
@@ -720,7 +730,7 @@ function renderSwipe() {
     <div class="sw-next-card">
       <span class="wt-ep-num">第 ${ep.n} 集 完</span>
       <h3>「${ep.t}」</h3>
-      <p>${nextEp ? `下一集：第 ${nextEp.n} 集《${nextEp.t}》` : "您已看完目前全部 11 集！"}</p>
+      <p>${nextEp ? `下一集：第 ${nextEp.n} 集《${nextEp.t}》` : `您已看完目前全部 ${EPS.length} 集！`}</p>
       <div class="wt-end-actions">
         ${nextEp ? `<button class="pill-btn primary" id="swGoNextCard">接著看第 ${nextEp.n} 集 →</button>` : ""}
         <a class="pill-btn" href="images/ep${ep.n}.webp" download="報告教練-第${ep.n}集.webp">下載完整六格</a>
@@ -918,16 +928,29 @@ const obs = new IntersectionObserver((entries) => {
     }
   });
 }, { rootMargin: "-30% 0px -55% 0px", threshold: 0 });
-document.querySelectorAll(".wt-ep").forEach(el => obs.observe(el));
+/* Bootstrap: fetch live episodes.json (never needs editing index.html!) */
+async function initApp() {
+  try {
+    const res = await fetch(`episodes.json?v=${Date.now()}`, { cache: "no-store" });
+    if (res.ok) {
+      const list = await res.json();
+      if (Array.isArray(list) && list.length > 0) EPS = list;
+    }
+  } catch (_) {}
 
-/* Read initial hash if any */
-const hm = location.hash.match(/^#ep(\d+)$/);
-if (hm) {
-  const found = EPS.findIndex(e => e.n === Number(hm[1]));
-  if (found >= 0) state.idx = found;
+  loadSavedState();
+  buildEpisodesDOM();
+  document.querySelectorAll(".wt-ep").forEach(el => obs.observe(el));
+
+  const hm = location.hash.match(/^#ep(\d+)$/);
+  if (hm) {
+    const found = EPS.findIndex(e => e.n === Number(hm[1]));
+    if (found >= 0) state.idx = found;
+  }
+  setMode(state.mode, true);
 }
 
-setMode(state.mode, true);
+initApp();
 </script>
 </body>
 </html>

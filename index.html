@@ -435,6 +435,48 @@ body[data-mode="swipe"] footer{display:none}
   #epSelect{max-width:70px;padding:5px 6px;font-size:11.5px}
   .sw-arrow{display:none}
 }
+
+/* Funnel CTA Card & Pills */
+.funnel-pill{
+  background:linear-gradient(135deg,var(--gold),#f59e0b);
+  border-color:transparent;color:#1b1505;font-weight:800;
+}
+.funnel-pill:hover{filter:brightness(1.06);border-color:transparent}
+.wt-funnel-row{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:8px;
+  margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.08);
+}
+.funnel-cta{
+  max-width:760px;margin:24px auto 8px;padding:24px 20px;
+  background:linear-gradient(160deg,#1d2538 0%,#151b29 100%);
+  border:1px solid rgba(246,196,83,.35);border-radius:18px;
+  text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.35);
+}
+.funnel-cta h3{margin:0 0 8px;font-size:20px;font-weight:900;color:#fff}
+.funnel-cta p{margin:0 0 16px;font-size:14px;color:var(--muted);line-height:1.6}
+.funnel-main-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:13px 26px;border-radius:999px;font-size:16px;font-weight:900;
+  background:linear-gradient(135deg,var(--gold),#f59e0b);color:#1b1505;
+  text-decoration:none;box-shadow:0 8px 22px rgba(246,196,83,.28);
+  transition:transform .16s ease,filter .16s ease;
+}
+.funnel-main-btn:hover{transform:translateY(-1px);filter:brightness(1.06)}
+.funnel-sub-links{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px;
+}
+.funnel-sub-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:8px 14px;border-radius:999px;font-size:13px;font-weight:600;
+  color:var(--text);background:rgba(255,255,255,.06);
+  border:1px solid var(--border);text-decoration:none;transition:background .16s ease;
+}
+.funnel-sub-btn:hover{background:rgba(255,255,255,.12)}
+@media(max-width:899px){
+  .funnel-cta{margin:18px 14px 6px;padding:20px 16px}
+  .funnel-cta h3{font-size:18px}
+  .funnel-main-btn{width:100%;font-size:15px}
+}
 </style>
 </head>
 <body data-mode="book">
@@ -475,6 +517,7 @@ body[data-mode="swipe"] footer{display:none}
           <button class="pill-btn" id="bookZoomBtn">逐格放大</button>
           <a class="pill-btn" id="bookDlBtn" href="images/ep1.webp" download="報告教練-第1集.webp">下載本集</a>
           <button class="pill-btn primary" id="bookShareBtn">分享</button>
+          <a class="pill-btn funnel-pill" href="https://event.bymyway.com/curated/ai-tezhu-quiz/" target="_blank" rel="noopener">測 AI 段位 →</a>
         </div>
       </div>
     </div>
@@ -512,6 +555,16 @@ body[data-mode="swipe"] footer{display:none}
     </div>
   </section>
 </div>
+
+<section class="funnel-cta" aria-label="AI 實戰測驗與社群">
+  <h3>看懂踩坑了嗎？測測你的 AI 實戰段位</h3>
+  <p>花 2 分鐘做免費互動測驗，測完馬上拿到你的 AI 養成路線與專屬社群入口。</p>
+  <a class="funnel-main-btn" href="https://event.bymyway.com/curated/ai-tezhu-quiz/" target="_blank" rel="noopener">免費測驗：我的 AI 特助段位 →</a>
+  <div class="funnel-sub-links">
+    <a class="funnel-sub-btn" href="https://www.facebook.com/groups/bymyway" target="_blank" rel="noopener">加入 FB「零基礎學 AI」社團</a>
+    <a class="funnel-sub-btn" href="https://go.bymyway.com/a278tu" target="_blank" rel="noopener">加入 LINE「零基礎學 AI」社群</a>
+  </div>
+</section>
 
 <!-- LIGHTBOX FOR PANEL ZOOM -->
 <div id="lightbox" role="dialog" aria-modal="true" aria-label="單格放大檢視">
@@ -660,6 +713,11 @@ function buildEpisodesDOM() {
           <a class="pill-btn" href="images/ep${ep.n}.webp" download="報告教練-第${ep.n}集.webp">下載完整六格</a>
           <button class="pill-btn primary" data-share="${i}">分享這集</button>
           ${nextEp ? `<button class="pill-btn" data-jump="${i + 1}">看第 ${nextEp.n} 集 ↓</button>` : `<span class="pill-btn" style="opacity:.6;cursor:default">已是最新一集</span>`}
+        </div>
+        <div class="wt-funnel-row">
+          <a class="pill-btn funnel-pill" href="https://event.bymyway.com/curated/ai-tezhu-quiz/" target="_blank" rel="noopener">測測你的 AI 實戰段位 →</a>
+          <a class="pill-btn" href="https://www.facebook.com/groups/bymyway" target="_blank" rel="noopener">FB 社團</a>
+          <a class="pill-btn" href="https://go.bymyway.com/a278tu" target="_blank" rel="noopener">LINE 社群</a>
         </div>
       </div>
     `;
